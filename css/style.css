@@ -305,7 +305,6 @@ img {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 
-    /* Separate navigation from page content */
     border-bottom: 1px solid var(--border-color);
 
 }
@@ -649,6 +648,183 @@ img {
 }
 
 
+/* PROFESSIONAL CREDENTIALS */
+/* ------------------------ */
+
+.certifications-section {
+
+    padding: 48px 0;
+
+    background-color: var(--bg-secondary);
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+
+/* EDUCATION LINE */
+/* -------------- */
+
+.education-line {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 22px;
+
+    font-size: 1.25rem;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    color: var(--text-primary);
+
+}
+
+
+/* GRADUATION CAP ICON */
+/* ------------------- */
+
+.education-line svg {
+
+    flex-shrink: 0;
+
+    color: var(--accent-secondary);
+
+}
+
+
+/* CREDENTIALS DIVIDER */
+/* ------------------- */
+
+.credentials-divider {
+
+    width: 100%;
+
+    height: 1px;
+
+    background-color: var(--border-color);
+
+    margin: 24px 0;
+
+}
+
+
+/* CERTIFICATION CATEGORY GRID */
+/* --------------------------- */
+
+.credentials-grid {
+
+    /* Arrange all three categories horizontally */
+    display: grid;
+
+    /* Size each column according to its contents */
+    grid-template-columns: repeat(3, max-content);
+
+    /* Reduce spacing between categories */
+    gap: 24px;
+
+    /* Align categories to the left */
+    justify-content: start;
+
+}
+
+/* INDIVIDUAL CREDENTIAL GROUP */
+/* --------------------------- */
+
+.credential-group {
+
+    min-width: 0;
+
+}
+
+
+/* CERTIFICATION CATEGORY HEADINGS */
+/* ------------------------------- */
+
+.credential-category {
+
+    font-size: 0.85rem;
+
+    font-weight: 500;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 12px;
+
+}
+
+
+/* CERTIFICATION LIST */
+/* ------------------ */
+
+.certifications-list {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+/* CERTIFICATION TILES */
+/* ------------------- */
+
+.certification-tile {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 12px 16px;
+
+    background-color: var(--bg-card);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 6px;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    color: var(--text-primary);
+
+    transition:
+        transform var(--transition-speed) ease,
+        border-color var(--transition-speed) ease,
+        background-color var(--transition-speed) ease,
+        box-shadow var(--transition-speed) ease;
+
+}
+
+
+/* CERTIFICATION HOVER EFFECT */
+/* -------------------------- */
+
+.certification-tile:hover {
+
+    transform: translateY(-3px);
+
+    border-color: var(--accent-secondary);
+
+    background-color: rgba(73, 191, 255, 0.06);
+
+    box-shadow: 0 4px 16px rgba(73, 191, 255, 0.12);
+
+}
+
+
 /* PROFESSIONAL EXPERIENCE METRICS */
 /* ------------------------------- */
 
@@ -765,6 +941,36 @@ img {
 }
 
 
+/* ABOUT ME */
+/* -------- */
+
+.about-section {
+
+    padding: var(--section-padding) 0;
+
+    background-color: var(--bg-primary);
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+
+.about-content {
+
+    max-width: 850px;
+
+}
+
+
+.about-content p {
+
+    font-size: 1rem;
+
+    line-height: 1.9;
+
+}
+
+
 /* FEATURED PROJECTS */
 /* ----------------- */
 
@@ -831,7 +1037,6 @@ img {
 .project-preview {
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
@@ -934,6 +1139,241 @@ img {
 }
 
 
+/* PROFESSIONAL DOCUMENTS */
+/* ---------------------- */
+
+.documents-section {
+
+    padding: var(--section-padding) 0;
+
+    background-color: var(--bg-secondary);
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+
+/* DOCUMENT LIST */
+/* ------------- */
+
+.documents-list {
+
+    display: grid;
+
+    gap: 12px;
+
+}
+
+
+/* DOCUMENT CARDS */
+/* -------------- */
+
+.document-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 20px 24px;
+
+    background-color: var(--bg-card);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: var(--border-radius);
+
+    transition:
+        border-color var(--transition-speed) ease,
+        box-shadow var(--transition-speed) ease;
+
+}
+
+
+.document-card:hover {
+
+    border-color: var(--accent-secondary);
+
+    box-shadow: 0 4px 20px rgba(73, 191, 255, 0.08);
+
+}
+
+
+/* DOCUMENT ICONS */
+/* -------------- */
+
+.document-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+
+    height: 56px;
+
+    background-color: rgba(73, 191, 255, 0.08);
+
+    border: 1px solid rgba(73, 191, 255, 0.15);
+
+    border-radius: 6px;
+
+    font-family: var(--font-mono);
+
+    font-size: 0.8rem;
+
+    color: var(--accent-secondary);
+
+}
+
+
+/* DOCUMENT INFORMATION */
+/* -------------------- */
+
+.document-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+.document-info h3 {
+
+    font-size: 1rem;
+
+    margin-bottom: 6px;
+
+}
+
+
+.document-info p {
+
+    font-size: 0.85rem;
+
+}
+
+
+/* DOCUMENT STATUS */
+/* --------------- */
+
+.document-status {
+
+    font-family: var(--font-mono);
+
+    font-size: 0.75rem;
+
+    color: var(--text-secondary);
+
+    white-space: nowrap;
+
+}
+
+
+/* DOCUMENT SUBHEADINGS */
+/* -------------------- */
+
+.documents-subheading {
+
+    margin-top: 40px;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* CONTACT SECTION */
+/* --------------- */
+
+.contact-section {
+
+    padding: var(--section-padding) 0;
+
+    background-color: var(--bg-primary);
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+
+.contact-links {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+}
+
+
+/* FOOTER */
+/* ------ */
+
+.site-footer {
+
+    padding: 28px 0;
+
+    background-color: var(--bg-primary);
+
+}
+
+
+.footer-content {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+}
+
+
+.footer-content p {
+
+    font-size: 0.8rem;
+
+}
+
+
+.footer-links {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 24px;
+
+}
+
+
+.footer-links a {
+
+    font-size: 0.8rem;
+
+    color: var(--text-secondary);
+
+}
+
+
+.footer-links a:hover {
+
+    color: var(--accent-secondary);
+
+}
+
+
 /* RESPONSIVE DESIGN */
 /* ----------------- */
 
@@ -975,7 +1415,7 @@ img {
 }
 
 
-/* MOBILE HERO, METRICS AND PROJECTS */
+/* MOBILE LAYOUT */
 
 @media (max-width: 768px) {
 
@@ -1007,6 +1447,74 @@ img {
     #network-background {
 
         opacity: 0.4;
+
+    }
+
+/* TABLET CREDENTIALS LAYOUT */
+/* ------------------------- */
+
+@media (max-width: 1100px) {
+
+    .credentials-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 24px;
+
+    }
+
+}
+
+    /* Professional credentials */
+
+    .certifications-section {
+
+        padding: 36px 0;
+
+    }
+
+
+    .education-line {
+
+        font-size: 1.05rem;
+
+        gap: 10px;
+
+    }
+
+
+    .education-line svg {
+
+        width: 22px;
+
+        height: 22px;
+
+    }
+
+
+    /* Stack certification categories vertically */
+
+    .credentials-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 24px;
+
+    }
+
+
+    .certifications-list {
+
+        gap: 8px;
+
+    }
+
+
+    .certification-tile {
+
+        padding: 10px 12px;
+
+        font-size: 0.8rem;
 
     }
 
@@ -1044,6 +1552,41 @@ img {
 
     }
 
+
+    /* Professional documents */
+
+    .document-card {
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+
+        padding: 16px;
+
+    }
+
+
+    .document-status {
+
+        width: 100%;
+
+        padding-left: 60px;
+
+    }
+
+
+    /* Footer */
+
+    .footer-content {
+
+        flex-direction: column;
+
+        align-items: center;
+
+        text-align: center;
+
+    }
+
 }
 
 
@@ -1071,7 +1614,8 @@ img {
 
 
     .btn:hover,
-    .project-card:hover {
+    .project-card:hover,
+    .certification-tile:hover {
 
         transform: none;
 
