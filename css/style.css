@@ -1,0 +1,221 @@
+/* IMPORT FONTS */
+/* ------------ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+
+/* DESIGN SYSTEM */
+/* ------------- */
+
+:root {
+
+    /* Background colors */
+    --bg-primary: #080d17;
+    --bg-secondary: #0c1525;
+    --bg-card: #101a2a;
+
+    /* Accent colors */
+    --accent-primary: #2469df;
+    --accent-secondary: #49bfff;
+    --accent-hover: #65c6ff;
+
+    /* Text colors */
+    --text-primary: #e8eef9;
+    --text-secondary: #94a3b8;
+    --text-white: #ffffff;
+
+    /* Borders */
+    --border-color: #25344a;
+
+    /* Status colors */
+    --status-success: #4ade80;
+    --status-warning: #fbbf24;
+    --status-error: #ef6464;
+
+    /* Gradients */
+    --gradient-text: linear-gradient(100deg, #f1f5ff, #65baff);
+
+    --gradient-button: linear-gradient(100deg, #2469df, #148dbb);
+
+    /* Font families */
+    --font-primary: 'Inter', Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Layout */
+    --max-width: 1200px;
+    --section-padding: 80px;
+    --border-radius: 10px;
+
+    /* Animation speed */
+    --transition-speed: 0.25s;
+
+}
+
+
+/* GLOBAL RESET */
+/* ------------ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* HTML SETTINGS */
+/* ------------- */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+
+/* BODY */
+/* ---- */
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+
+/* TYPOGRAPHY */
+/* ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+h1 {
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    letter-spacing: -0.03em;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+
+/* LINKS */
+/* ----- */
+
+a {
+    color: var(--accent-secondary);
+    text-decoration: none;
+    transition: color var(--transition-speed) ease;
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+/* ---------------------- */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 4px;
+}
+
+
+/* LISTS */
+/* ----- */
+
+ul {
+    list-style: none;
+}
+
+
+/* IMAGES */
+/* ------ */
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* TEXT SELECTION */
+/* -------------- */
+
+::selection {
+    background-color: var(--accent-primary);
+    color: var(--text-white);
+}
+
+
+/* REUSABLE CONTAINER */
+/* ------------------ */
+
+.container {
+    width: 90%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+
+/* TECHNICAL SECTION LABELS */
+/* ------------------------ */
+
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-secondary);
+}
+
+
+/* GRADIENT TEXT */
+/* ------------- */
+
+.gradient-text {
+    background: var(--gradient-text);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+/* ---------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
