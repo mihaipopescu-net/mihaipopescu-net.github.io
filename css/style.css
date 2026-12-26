@@ -946,7 +946,7 @@ img {
 
 .about-section {
 
-    padding: var(--section-padding) 0;
+    padding: 48px 0;
 
     background-color: var(--bg-primary);
 
@@ -955,18 +955,38 @@ img {
 }
 
 
+/* ABOUT ME CONTENT */
+/* ---------------- */
+
 .about-content {
 
-    max-width: 850px;
+    max-width: 100%;
+
+    margin-top: 24px;
 
 }
 
+
+/* BIOGRAPHY PARAGRAPHS */
+/* -------------------- */
 
 .about-content p {
 
     font-size: 1rem;
 
     line-height: 1.9;
+
+    margin-bottom: 24px;
+
+}
+
+
+/* REMOVE SPACING AFTER THE FINAL PARAGRAPH */
+/* --------------------------------------- */
+
+.about-content p:last-child {
+
+    margin-bottom: 0;
 
 }
 
@@ -1415,6 +1435,21 @@ img {
 }
 
 
+/* TABLET CREDENTIALS LAYOUT */
+/* ------------------------- */
+
+@media (max-width: 1100px) {
+
+    .credentials-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 24px;
+
+    }
+
+}
+
 /* MOBILE LAYOUT */
 
 @media (max-width: 768px) {
@@ -1449,21 +1484,6 @@ img {
         opacity: 0.4;
 
     }
-
-/* TABLET CREDENTIALS LAYOUT */
-/* ------------------------- */
-
-@media (max-width: 1100px) {
-
-    .credentials-grid {
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-        gap: 24px;
-
-    }
-
-}
 
     /* Professional credentials */
 
