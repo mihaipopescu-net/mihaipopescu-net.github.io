@@ -206,16 +206,70 @@ This establishes a basic continuous deployment pipeline without requiring a dedi
 At the time of documentation, the repository had recorded 19 deployment workflow runs, with recent successful deployments completing in approximately 40–50 seconds. This demonstrates how quickly incremental changes can be published without manual server administration.
 
 
-### Architectural Trade-offs
 
-Although GitHub Pages simplifies hosting, it introduces certain limitations.
+## DNS Configuration: Cloudflare
 
-| Advantages | Limitations |
-|---|---|
-| Free static hosting | No server-side application execution |
-| Automated deployments | Limited hosting configuration |
-| Managed TLS certificates | No native database hosting |
-| Reduced infrastructure maintenance | Platform dependency |
-| Smaller server-side attack surface | Limited control over server-level security settings |
+I chose Cloudflare to manage the authoritative DNS infrastructure for my custom domain. Cloudflare provides centralized DNS management, DNSSEC support, and the flexibility to integrate additional services as the infrastructure expands.
 
-For a professional portfolio and technical journal, these limitations are acceptable. Future applications requiring backend processing, databases, or API integrations can be hosted separately while retaining GitHub Pages as the primary website hosting platform.
+### DNS Records
+
+To connect my custom domain to GitHub Pages, I configured both IPv4 and IPv6 address records, along with a CNAME record for the www subdomain.
+
+| Type | Name | Destination |
+|---|---|---|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| AAAA | @ | 2606:50c0:8000::153 |
+| AAAA | @ | 2606:50c0:8001::153 |
+| AAAA | @ | 2606:50c0:8002::153 |
+| AAAA | @ | 2606:50c0:8003::153 |
+| CNAME | www | mihaipopescu-net.github.io |
+
+The A records map the root domain to GitHub Pages' IPv4 addresses, while the AAAA records provide IPv6 connectivity. The CNAME record associates the www subdomain with the GitHub Pages hostname.
+
+Configuring both IPv4 and IPv6 establishes dual-stack accessibility without requiring separate hosting environments.
+
+### DNS-Only vs. Proxied Configuration
+
+Cloudflare offers two primary operating modes for supported DNS records:
+
+| Feature | DNS-Only | Proxied |
+|---|---|---|
+| Authoritative DNS resolution | Yes | Yes |
+| Cloudflare reverse proxy | No | Yes |
+| Destination IP visibility | Public | Generally masked |
+| Cloudflare HTTP caching | No | Available |
+| Cloudflare web application firewall | No | Available |
+| TLS termination at Cloudflare | No | Yes, for HTTPS traffic |
+
+I selected DNS-only mode for the GitHub Pages records to keep the hosting architecture straightforward and allow GitHub to manage HTTPS certificate provisioning and termination directly.
+
+This separates DNS management from web hosting and avoids introducing an unnecessary reverse proxy into the current architecture.
+
+![DNS resolution and HTTPS traffic architecture](/assets/images/journal/secure-professional-website/architecture-dns-resolution-https.png)
+
+*DNS resolution through Cloudflare's authoritative nameservers, with HTTPS traffic flowing directly between the visitor and GitHub Pages.*
+
+
+### DNS Verification
+
+After configuring the records, I used PowerShell to verify that the domain resolved to the intended destinations.
+
+```powershell
+# Verify IPv4 address records.
+Resolve-DnsName mihaipopescu.net -Type A
+
+# Verify IPv6 address records.
+Resolve-DnsName mihaipopescu.net -Type AAAA
+
+# Verify the www subdomain.
+Resolve-DnsName www.mihaipopescu.net -Type CNAME
+
+# Verify authoritative nameservers.
+Resolve-DnsName mihaipopescu.net -Type NS
+```
+
+Verifying DNS resolution independently of the Cloudflare dashboard helps confirm that the configuration is publicly discoverable and functioning as intended.
+
