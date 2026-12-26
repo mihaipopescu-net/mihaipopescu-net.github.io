@@ -139,8 +139,6 @@ git push origin main
 
 Pushing changes to the main branch triggers the automated GitHub Pages deployment process.
 
-![Git development workflow](/assets/images/journal/secure-professional-website/git-development-workflow.png)
-
 ### Change Management and Recovery
 
 Git provides several benefits beyond source code management:
