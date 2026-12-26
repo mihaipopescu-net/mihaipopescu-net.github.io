@@ -1,0 +1,65 @@
+# WEBSITE CONFIGURATION
+# ---------------------
+
+title: "Mihai Popescu"
+
+description: "Exploring cybersecurity, network engineering, systems, cloud security, and infrastructure automation."
+
+url: "https://mihaipopescu.net"
+
+baseurl: ""
+
+author: "Mihai Popescu"
+
+
+# JEKYLL CONFIGURATION
+# --------------------
+
+markdown: kramdown
+
+highlighter: rouge
+
+timezone: America/Phoenix
+
+
+# MARKDOWN CONFIGURATION
+# ----------------------
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+
+# ARTICLE URL STRUCTURE
+# ---------------------
+
+permalink: /blog/:year/:month/:day/:title/
+
+
+# DEFAULT ARTICLE SETTINGS
+# ------------------------
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Mihai Popescu"
+
+
+# JEKYLL PLUGINS
+# --------------
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+
+# EXCLUDED FILES
+# --------------
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

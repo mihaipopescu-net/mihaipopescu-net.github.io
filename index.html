@@ -1,3 +1,9 @@
+---
+layout: null
+title: IT Professional
+description: Exploring cybersecurity, network engineering, systems, cloud security, and infrastructure automation.
+---
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,13 +12,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Mihai Popescu | IT Professional</title>
+    {% seo %}
 
     <meta name="description"
         content="Professional portfolio showcasing cybersecurity, networking, IT infrastructure, and automation projects.">
 
     <!-- CSS stylesheet -->
     <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/journal.css">
 
 </head>
 
@@ -36,6 +43,8 @@
                 <li><a href="#certifications">Credentials</a></li>
 
                 <li><a href="#projects">Projects</a></li>
+
+                <li><a href="/blog/">Journal</a></li>
 
                 <li><a href="#resume">Resume</a></li>
 
@@ -100,47 +109,24 @@
 
         <!-- ABOUT ME -->
         <!-- -------- -->
-        
-        <section id="about" class="about-section">
-        
+
+        <section id="about" class="about-section" aria-labelledby="about-heading">
+
             <div class="container">
-        
-                <p class="eyebrow">02 / About Me</p>
-        
+
+                <h2 id="about-heading" class="eyebrow">02 / About Me</h2>
+
                 <div class="about-content">
-        
-                    <p>
-                        I'm an IT professional with a multidisciplinary background in
-                        cybersecurity, networking, and enterprise technology. My
-                        experience in public education spans endpoint security,
-                        incident response, infrastructure support, and technical
-                        problem-solving across a multi-site environment.
-                    </p>
-        
-                    <p>
-                        Having studied both history (in a previous life) and now
-                        technology, I bring an unconventional perspective to
-                        technical challenges. I value research, analytical thinking,
-                        creative problem-solving, and the ability to communicate
-                        complex ideas clearly. I believe that being a good technical
-                        professional means not only understanding technology, but
-                        also understanding the problems it is meant to solve.
-                    </p>
-        
-                    <p>
-                        I'm particularly interested in systems engineering, cloud
-                        security, network architecture, and infrastructure automation.
-                        I'm driven by intellectual curiosity, a passion for
-                        technology, and a commitment to building solutions that are
-                        secure, resilient, efficient, and scalable. I want to build
-                        solutions that not only work, but work brilliantly for
-                        everyone who depends on them.
-                    </p>
-        
+
+                    <p>I'm an IT professional with a multidisciplinary background in cybersecurity, networking, and enterprise technology. My experience in public education spans endpoint security, incident response, infrastructure support, and technical problem-solving across a multi-site environment.</p>
+
+                    <p>Having studied both history (in a previous life) and now technology, I bring an unconventional perspective to technical challenges. I value research, analytical thinking, creative problem-solving, and the ability to communicate complex ideas clearly. I believe that being a good technical professional means not only understanding technology, but also understanding the problems it is meant to solve.</p>
+
+                    <p>I'm particularly interested in systems engineering, cloud security, network architecture, and infrastructure automation. I'm driven by intellectual curiosity, a passion for technology, and a commitment to building solutions that are secure, resilient, efficient, and scalable. I want to build solutions that not only work, but work brilliantly for everyone who depends on them.</p>
+
                 </div>
-        
             </div>
-        
+
         </section>
 
 
@@ -501,6 +487,84 @@
         </section>
 
 
+        <!-- TECHNICAL JOURNAL -->
+        <!-- ----------------- -->
+
+        <section id="journal" class="journal-section">
+
+            <div class="container">
+
+                <h2 class="eyebrow">05 / Technical Journal</h2>
+
+                <p class="journal-intro">
+                    Exploring technology through hands-on projects,
+                    technical deep dives, experiments, and lessons
+                    learned along the way.
+                </p>
+
+                <!-- RECENT ARTICLES -->
+                <div class="journal-list">
+
+                    {% for post in site.posts limit:3 %}
+
+                    <article class="journal-entry">
+
+                        <div class="journal-entry-meta">
+                            <div class="article-categories">
+                                {% for category in post.categories %}
+                                <span class="article-category">{{ category | escape }}</span>
+                                {% endfor %}
+                            </div>
+                            <time datetime="{{ post.date | date_to_xmlschema }}">
+                                {{ post.date | date: "%B %d, %Y" }}
+                            </time>
+                        </div>
+
+                        <h3 class="journal-entry-title">
+                            <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+                        </h3>
+
+                        <p class="journal-entry-description">
+                            {% if post.description %}
+                                {{ post.description | escape }}
+                            {% else %}
+                                {{ post.excerpt | strip_html | truncatewords: 35 | escape }}
+                            {% endif %}
+                        </p>
+
+                        <!-- ESTIMATED READING TIME -->
+                        {% assign words = post.content | strip_html | number_of_words %}
+                        {% assign reading_time = words | divided_by: 200.0 | ceil %}
+                        {% if reading_time < 1 %}
+                            {% assign reading_time = 1 %}
+                        {% endif %}
+
+                        <div class="journal-entry-footer">
+                            <a href="{{ post.url | relative_url }}" class="journal-read-link">Read article →</a>
+                            <span class="journal-reading-time">{{ reading_time }} min read</span>
+                        </div>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+                {% if site.posts.size == 0 %}
+                <div class="journal-empty">
+                    <p>Technical articles coming soon.</p>
+                </div>
+                {% endif %}
+
+                <div class="journal-view-all">
+                    <a href="{{ '/blog/' | relative_url }}" class="btn btn-secondary">View all articles →</a>
+                </div>
+
+            </div>
+
+        </section>
+
+
         <!-- RESUMES AND RECOMMENDATIONS -->
         <!-- --------------------------- -->
 
@@ -508,7 +572,7 @@
 
             <div class="container">
 
-                <p class="eyebrow">05 / Professional Documents</p>
+                <p class="eyebrow">06 / Professional Documents</p>
 
                 <h2 class="section-title">
                     Resumes &amp; recommendations<span>.</span>
@@ -637,7 +701,7 @@
 
             <div class="container">
 
-                <p class="eyebrow">06 / Professional Connections</p>
+                <p class="eyebrow">07 / Professional Connections</p>
 
                 <h2 class="section-title">
                     Contact<span>.</span>

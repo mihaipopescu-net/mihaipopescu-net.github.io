@@ -1,0 +1,1163 @@
+/* ==================================================
+   TECHNICAL JOURNAL
+   ================================================== */
+
+
+/* JOURNAL COLOR PALETTE */
+/* --------------------- */
+
+:root {
+
+    --code-background: #0d1117;
+    --code-header: #161b22;
+    --code-border: #30363d;
+
+    --code-text: #e6edf3;
+    --code-comment: #8b949e;
+    --code-keyword: #ff7b72;
+    --code-variable: #79c0ff;
+    --code-function: #d2a8ff;
+    --code-string: #a5d6a7;
+    --code-number: #ffa657;
+    --code-constant: #f2cc60;
+    --code-operator: #ff7b72;
+
+    --article-max-width: 900px;
+
+}
+
+
+/* ==================================================
+   HOMEPAGE JOURNAL SECTION
+   ================================================== */
+
+.journal-section {
+
+    padding: 48px 0;
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+.journal-intro {
+
+    margin-top: 20px;
+    margin-bottom: 24px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+
+}
+
+.journal-view-all {
+
+    margin-top: 32px;
+
+}
+
+
+/* ==================================================
+   JOURNAL LANDING PAGE
+   ================================================== */
+
+.journal-page {
+
+    min-height: 80vh;
+    background-color: var(--bg-primary);
+
+}
+
+.journal-index {
+
+    max-width: 1000px;
+    padding-top: 64px;
+    padding-bottom: 80px;
+
+}
+
+.journal-heading {
+
+    margin-bottom: 40px;
+
+}
+
+.journal-heading h1 {
+
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    margin: 16px 0;
+    color: var(--text-primary);
+
+}
+
+.journal-description {
+
+    max-width: 750px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+
+}
+
+
+/* CATEGORY FILTERS */
+/* ---------------- */
+
+.journal-filters {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+
+}
+
+.journal-filter {
+
+    padding: 8px 14px;
+    background-color: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    font-family: var(--font-primary);
+    font-size: 0.85rem;
+
+    cursor: pointer;
+    transition: var(--transition-speed);
+
+}
+
+.journal-filter:hover {
+
+    color: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+
+}
+
+.journal-filter.active {
+
+    background-color: rgba(73, 191, 255, 0.08);
+    color: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+
+}
+
+.journal-count {
+
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+
+}
+
+
+/* ==================================================
+   ARTICLE LISTINGS
+   ================================================== */
+
+.journal-list {
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+.journal-entry {
+
+    padding: 26px 0;
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+.journal-entry:first-child {
+
+    border-top: 1px solid var(--border-color);
+
+}
+
+.journal-entry-meta {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+
+}
+
+.journal-entry-meta time {
+
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+
+}
+
+
+/* ARTICLE CATEGORIES */
+/* ------------------ */
+
+.article-categories {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+}
+
+.article-category {
+
+    color: var(--accent-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
+}
+
+
+/* ARTICLE TITLES */
+/* -------------- */
+
+.journal-entry-title {
+
+    font-size: 1.3rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+
+}
+
+.journal-entry-title a {
+
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: var(--transition-speed);
+
+}
+
+.journal-entry-title a:hover {
+
+    color: var(--accent-secondary);
+
+}
+
+.journal-entry-description {
+
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 16px;
+
+}
+
+
+/* ARTICLE LIST FOOTER */
+/* ------------------- */
+
+.journal-entry-footer {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+}
+
+.journal-read-link {
+
+    color: var(--accent-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition-speed);
+
+}
+
+.journal-read-link:hover {
+
+    color: var(--accent-hover);
+    text-decoration: underline;
+
+}
+
+.journal-reading-time {
+
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+
+}
+
+
+/* EMPTY JOURNAL */
+/* ------------- */
+
+.journal-empty {
+
+    padding: 32px 0;
+    color: var(--text-secondary);
+    line-height: 1.8;
+
+}
+
+.journal-empty h2 {
+
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+
+}
+
+
+/* ==================================================
+   INDIVIDUAL ARTICLE PAGE
+   ================================================== */
+
+.journal-article {
+
+    max-width: var(--article-max-width);
+    padding-top: 48px;
+    padding-bottom: 80px;
+
+}
+
+.journal-back-link {
+
+    display: inline-block;
+    color: var(--accent-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition-speed);
+
+}
+
+.journal-back-link:hover {
+
+    color: var(--accent-hover);
+    text-decoration: underline;
+
+}
+
+
+/* ARTICLE HEADER */
+/* -------------- */
+
+.article-header {
+
+    margin-top: 32px;
+    margin-bottom: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+.article-title {
+
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.25;
+    color: var(--text-primary);
+    margin: 18px 0;
+
+}
+
+.article-description {
+
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 24px;
+
+}
+
+.article-meta {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+
+}
+
+.meta-separator {
+
+    color: var(--border-color);
+
+}
+
+
+/* ==================================================
+   TABLE OF CONTENTS
+   ================================================== */
+
+.article-toc {
+
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    padding: 24px;
+    margin-bottom: 40px;
+
+}
+
+.article-toc h2 {
+
+    color: var(--text-primary);
+    font-size: 1rem;
+    margin-bottom: 16px;
+
+}
+
+.article-toc ul {
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+}
+
+.article-toc li {
+
+    margin-bottom: 10px;
+
+}
+
+.article-toc a {
+
+    color: var(--accent-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.6;
+
+}
+
+.article-toc a:hover {
+
+    text-decoration: underline;
+
+}
+
+.article-toc .toc-subheading {
+
+    padding-left: 20px;
+
+}
+
+
+/* ==================================================
+   ARTICLE TYPOGRAPHY
+   ================================================== */
+
+.article-content {
+
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.9;
+    overflow-wrap: break-word;
+
+}
+
+.article-content p {
+
+    margin-bottom: 24px;
+
+}
+
+.article-content h2 {
+
+    color: var(--text-primary);
+    font-size: 1.65rem;
+    line-height: 1.4;
+
+    margin-top: 48px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+.article-content h3 {
+
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    line-height: 1.5;
+
+    margin-top: 32px;
+    margin-bottom: 16px;
+
+}
+
+.article-content h4 {
+
+    font-size: 1.05rem;
+    margin-top: 24px;
+    margin-bottom: 12px;
+
+}
+
+.article-content h2,
+.article-content h3,
+.article-content h4 {
+
+    scroll-margin-top: 100px;
+
+}
+
+.article-content a {
+
+    color: var(--accent-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+}
+
+.article-content a:hover {
+
+    color: var(--accent-hover);
+
+}
+
+.article-content strong {
+
+    color: var(--text-white);
+    font-weight: 600;
+
+}
+
+.article-content ul,
+.article-content ol {
+
+    padding-left: 28px;
+    margin-bottom: 24px;
+
+}
+
+.article-content ul {
+
+    list-style-type: disc;
+
+}
+
+.article-content ol {
+
+    list-style-type: decimal;
+
+}
+
+.article-content li {
+
+    margin-bottom: 8px;
+
+}
+
+.article-content hr {
+
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 40px 0;
+
+}
+
+
+/* ==================================================
+   BLOCKQUOTES
+   ================================================== */
+
+.article-content blockquote {
+
+    background-color: var(--bg-card);
+    border-left: 3px solid var(--accent-secondary);
+    border-radius: 0 6px 6px 0;
+
+    padding: 18px 24px;
+    margin: 28px 0;
+
+    color: var(--text-secondary);
+
+}
+
+.article-content blockquote p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* ==================================================
+   ARTICLE IMAGES AND DIAGRAMS
+   ================================================== */
+
+.article-content img {
+
+    display: block;
+    max-width: 100%;
+    height: auto;
+
+    margin: 32px auto;
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+}
+
+.article-content figure {
+
+    margin: 32px 0;
+
+}
+
+.article-content figcaption {
+
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-align: center;
+    margin-top: 12px;
+
+}
+
+
+/* ==================================================
+   ARTICLE TABLES
+   ================================================== */
+
+.article-content table {
+
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 28px 0;
+    font-size: 0.9rem;
+
+}
+
+.article-content th,
+.article-content td {
+
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+
+}
+
+.article-content th {
+
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    font-weight: 600;
+
+}
+
+.article-content td {
+
+    color: var(--text-secondary);
+
+}
+
+
+/* ==================================================
+   INLINE CODE
+   ================================================== */
+
+.article-content :not(pre)>code {
+
+    background-color: var(--code-background);
+    color: var(--code-variable);
+
+    padding: 3px 6px;
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+
+}
+
+
+/* ==================================================
+   CODE BLOCKS
+   ================================================== */
+
+.article-content .highlighter-rouge,
+.article-content figure.highlight {
+
+    background-color: var(--code-background);
+    border: 1px solid var(--code-border);
+    border-radius: 8px;
+
+    margin: 28px 0;
+    overflow: hidden;
+
+}
+
+.article-content .highlight {
+
+    background-color: var(--code-background);
+    color: var(--code-text);
+
+}
+
+.article-content pre {
+
+    background-color: var(--code-background);
+    color: var(--code-text);
+
+    padding: 20px;
+    margin: 0;
+
+    overflow-x: auto;
+    tab-size: 4;
+
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.8;
+
+}
+
+.article-content pre code {
+
+    background: none;
+    border: none;
+    padding: 0;
+
+    font-family: inherit;
+    font-size: inherit;
+
+    white-space: pre;
+    overflow-wrap: normal;
+
+}
+
+
+/* CODE BLOCK HEADER */
+/* ----------------- */
+
+.code-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: var(--code-header);
+    border-bottom: 1px solid var(--code-border);
+
+    padding: 10px 16px;
+
+}
+
+.code-language {
+
+    color: var(--code-comment);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+}
+
+
+/* COPY BUTTON */
+/* ----------- */
+
+.code-copy-button {
+
+    background: transparent;
+    color: var(--code-comment);
+
+    border: 1px solid var(--code-border);
+    border-radius: 5px;
+
+    padding: 5px 10px;
+
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+
+    cursor: pointer;
+    transition: var(--transition-speed);
+
+}
+
+.code-copy-button:hover {
+
+    color: var(--code-variable);
+    border-color: var(--code-variable);
+
+}
+
+.code-copy-button.copied {
+
+    color: var(--code-string);
+    border-color: var(--code-string);
+
+}
+
+
+/* CODE LINE NUMBERS */
+/* ----------------- */
+
+.article-content pre {
+
+    display: flex;
+    align-items: flex-start;
+
+}
+
+.article-content pre>code {
+
+    display: block;
+    flex-shrink: 0;
+
+}
+
+.code-line-numbers {
+
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    padding-right: 12px;
+    margin-right: 16px;
+
+    border-right: 1px solid var(--code-border);
+
+    user-select: none;
+
+}
+
+.code-line-number {
+
+    display: block;
+    min-width: 2.5em;
+
+    color: var(--code-comment);
+    opacity: 0.65;
+
+    text-align: right;
+    user-select: none;
+
+}
+
+
+/* ==================================================
+   ROUGE SYNTAX HIGHLIGHTING
+   ================================================== */
+
+
+/* COMMENTS */
+
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .cp,
+.highlight .cs,
+.highlight .ch,
+.highlight .cpf {
+
+    color: var(--code-comment);
+    font-style: italic;
+
+}
+
+
+/* KEYWORDS */
+
+.highlight .k,
+.highlight .kc,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kt {
+
+    color: var(--code-keyword);
+
+}
+
+
+/* OPERATORS */
+
+.highlight .o,
+.highlight .ow {
+
+    color: var(--code-operator);
+
+}
+
+
+/* VARIABLES AND ATTRIBUTES */
+
+.highlight .n,
+.highlight .na,
+.highlight .nv,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi,
+.highlight .vm,
+.highlight .nx {
+
+    color: var(--code-variable);
+
+}
+
+
+/* FUNCTIONS, METHODS, AND CLASSES */
+
+.highlight .nf,
+.highlight .fm,
+.highlight .nc,
+.highlight .nn,
+.highlight .nb,
+.highlight .bp {
+
+    color: var(--code-function);
+
+}
+
+
+/* STRINGS */
+
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sa,
+.highlight .sb,
+.highlight .sc,
+.highlight .sd,
+.highlight .sh,
+.highlight .si,
+.highlight .sr,
+.highlight .ss,
+.highlight .sx,
+.highlight .dl {
+
+    color: var(--code-string);
+
+}
+
+
+/* NUMBERS */
+
+.highlight .m,
+.highlight .mb,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .mo,
+.highlight .il {
+
+    color: var(--code-number);
+
+}
+
+
+/* CONSTANTS AND SPECIAL VALUES */
+
+.highlight .no,
+.highlight .ni,
+.highlight .ne,
+.highlight .nd,
+.highlight .se {
+
+    color: var(--code-constant);
+
+}
+
+
+/* HTML AND XML TAGS */
+
+.highlight .nt {
+
+    color: var(--code-keyword);
+
+}
+
+
+/* COMMAND PROMPTS AND OUTPUT */
+
+.highlight .gp {
+
+    color: var(--code-function);
+
+}
+
+.highlight .go {
+
+    color: var(--code-comment);
+
+}
+
+
+/* PUNCTUATION */
+
+.highlight .p,
+.highlight .w {
+
+    color: var(--code-text);
+
+}
+
+
+/* DIFF ADDITIONS */
+
+.highlight .gi {
+
+    color: var(--code-string);
+    background-color: rgba(46, 160, 67, 0.12);
+
+}
+
+
+/* DIFF DELETIONS */
+
+.highlight .gd {
+
+    color: var(--code-keyword);
+    background-color: rgba(248, 81, 73, 0.12);
+
+}
+
+
+/* ==================================================
+   ARTICLE FOOTER
+   ================================================== */
+
+.article-footer {
+
+    margin-top: 48px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--border-color);
+
+}
+
+
+/* ==================================================
+   ACCESSIBILITY
+   ================================================== */
+
+.journal-page [hidden],
+.journal-section [hidden] {
+
+    display: none !important;
+
+}
+
+.journal-page a:focus-visible,
+.journal-page button:focus-visible,
+.journal-section a:focus-visible {
+
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 4px;
+
+}
+
+
+/* ==================================================
+   RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .journal-section {
+
+        padding: 36px 0;
+
+    }
+
+    .journal-index,
+    .journal-article {
+
+        padding-top: 36px;
+        padding-bottom: 48px;
+
+    }
+
+    .journal-heading {
+
+        margin-bottom: 28px;
+
+    }
+
+    .journal-entry {
+
+        padding: 22px 0;
+
+    }
+
+    .journal-entry-title {
+
+        font-size: 1.15rem;
+
+    }
+
+    .article-title {
+
+        font-size: 2rem;
+
+    }
+
+    .article-description {
+
+        font-size: 1rem;
+
+    }
+
+    .article-content h2 {
+
+        font-size: 1.4rem;
+
+    }
+
+    .article-content h3 {
+
+        font-size: 1.15rem;
+
+    }
+
+    .article-toc {
+
+        padding: 18px;
+
+    }
+
+    .article-content pre {
+
+        padding: 14px;
+        font-size: 0.78rem;
+
+    }
+
+    .code-header {
+
+        padding: 8px 12px;
+
+    }
+
+    .code-line-number {
+
+        margin-right: 10px;
+        width: 2em;
+
+    }
+
+    .article-content th,
+    .article-content td {
+
+        padding: 10px 12px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .journal-page *,
+    .journal-section * {
+
+        transition: none;
+
+    }
+
+}

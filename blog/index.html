@@ -1,0 +1,298 @@
+---
+layout: null
+title: Technical Journal
+description: Technical articles, hands-on projects, experiments, and lessons learned.
+permalink: /blog/
+---
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- PAGE METADATA -->
+    <!-- ------------- -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% seo %}
+
+
+    <!-- STYLESHEETS -->
+    <!-- ----------- -->
+
+    <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+
+    <link rel="stylesheet" href="{{ '/css/journal.css' | relative_url }}">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <!-- ---------- -->
+
+    <header class="site-header">
+
+        <nav class="navbar container">
+
+            <a href="{{ '/' | relative_url }}" class="brand">
+                MIHAIPOPESCU<span>.NET</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="{{ '/' | relative_url }}">Home</a>
+
+                <a href="{{ '/#about' | relative_url }}">About</a>
+
+                <a href="{{ '/#projects' | relative_url }}">Projects</a>
+
+                <a href="{{ '/blog/' | relative_url }}" aria-current="page">Journal</a>
+
+                <a href="https://github.com/mihaipopescu-net" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- TECHNICAL JOURNAL -->
+    <!-- ----------------- -->
+
+    <main class="journal-page">
+
+        <section class="journal-index container">
+
+            <!-- JOURNAL HEADER -->
+
+            <header class="journal-heading">
+
+                <p class="eyebrow">Personal Portfolio / Journal</p>
+
+                <h1>
+                    Technical Journal<span class="gradient-text">.</span>
+                </h1>
+
+                <p class="journal-description">
+
+                    Exploring technology through hands-on projects,
+                    technical deep dives, experiments, and lessons
+                    learned along the way.
+
+                </p>
+
+            </header>
+
+
+            <!-- CATEGORY FILTERS -->
+
+            <div class="journal-filters" aria-label="Filter articles by category">
+
+                <button type="button" class="journal-filter active" data-category="all" aria-pressed="true">
+
+                    All articles
+
+                </button>
+
+                {% assign categories = site.categories | sort %}
+
+                {% for category in categories %}
+
+                <button type="button" class="journal-filter" data-category="{{ category[0] | slugify }}"
+                    aria-pressed="false">
+
+                    {{ category[0] | escape }}
+
+                </button>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- ARTICLE COUNT -->
+
+            <p class="journal-count" id="journal-count" aria-live="polite">
+
+                {{ site.posts.size }}
+                {% if site.posts.size == 1 %}
+                article
+                {% else %}
+                articles
+                {% endif %}
+
+            </p>
+
+
+            <!-- ARTICLE LIST -->
+            <!-- ------------ -->
+
+            <div class="journal-list" id="journal-list">
+
+                {% for post in site.posts %}
+
+                <article class="journal-entry"
+                    data-categories="{% for category in post.categories %}{{ category | slugify }} {% endfor %}">
+
+
+                    <!-- ARTICLE CATEGORIES AND DATE -->
+
+                    <div class="journal-entry-meta">
+
+                        <div class="article-categories">
+
+                            {% for category in post.categories %}
+
+                            <span class="article-category">
+
+                                {{ category | escape }}
+
+                            </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <time datetime="{{ post.date | date_to_xmlschema }}">
+
+                            {{ post.date | date: "%B %d, %Y" }}
+
+                        </time>
+
+                    </div>
+
+
+                    <!-- ARTICLE TITLE -->
+
+                    <h2 class="journal-entry-title">
+
+                        <a href="{{ post.url | relative_url }}">
+
+                            {{ post.title | escape }}
+
+                        </a>
+
+                    </h2>
+
+
+                    <!-- ARTICLE DESCRIPTION -->
+
+                    <p class="journal-entry-description">
+
+                        {% if post.description %}
+
+                        {{ post.description | escape }}
+
+                        {% else %}
+
+                        {{ post.excerpt | strip_html | truncatewords: 35 | escape }}
+
+                        {% endif %}
+
+                    </p>
+
+
+                    <!-- ESTIMATED READING TIME -->
+
+                    {% assign words = post.content | strip_html | number_of_words %}
+
+                    {% assign reading_time = words | divided_by: 200.0 | ceil %}
+
+                    {% if reading_time < 1 %} {% assign reading_time=1 %} {% endif %} <!-- ARTICLE FOOTER -->
+
+                        <div class="journal-entry-footer">
+
+                            <a href="{{ post.url | relative_url }}" class="journal-read-link">
+
+                                Read article →
+
+                            </a>
+
+                            <span class="journal-reading-time">
+
+                                {{ reading_time }} min read
+
+                            </span>
+
+                        </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- EMPTY JOURNAL MESSAGE -->
+
+            {% if site.posts.size == 0 %}
+
+            <div class="journal-empty">
+
+                <h2>Articles coming soon.</h2>
+
+                <p>
+
+                    Technical articles and project documentation
+                    are currently in development.
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- NO FILTER RESULTS -->
+
+            <div class="journal-empty" id="journal-no-results" hidden>
+
+                <p>No articles found in this category.</p>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- WEBSITE FOOTER -->
+    <!-- -------------- -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <p>
+
+                © {{ site.time | date: "%Y" }} Mihai Popescu
+
+            </p>
+
+            <div class="footer-links">
+
+                <a href="{{ '/' | relative_url }}">Home</a>
+
+                <a href="{{ '/blog/' | relative_url }}">Journal</a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JOURNAL JAVASCRIPT -->
+    <!-- ------------------ -->
+
+    <script src="{{ '/js/journal.js' | relative_url }}" defer></script>
+
+</body>
+
+</html>
