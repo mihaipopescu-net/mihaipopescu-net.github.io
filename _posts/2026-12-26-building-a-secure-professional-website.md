@@ -72,3 +72,96 @@ By separating these responsibilities, I can maintain and expand individual compo
 | Cloudflare | Authoritative DNS management |
 | DNSSEC | DNS authenticity and integrity |
 | HTTPS/TLS | Encryption and authentication of web connections |
+
+## Local Development
+
+I developed the website locally using Visual Studio Code, with PowerShell serving as my command-line interface for file management, version control, and infrastructure verification.
+
+Rather than introducing a frontend framework, I chose to use HTML, CSS, and vanilla JavaScript. This keeps the website lightweight, minimizes external dependencies, and gives me direct control over its functionality and appearance.
+
+### Repository Structure
+
+I organized the repository to separate content, presentation, functionality, and static assets.
+
+```text
+mihaipopescu-net.github.io/
+├── _layouts/
+├── _posts/
+├── assets/
+│   └── images/
+│       └── journal/
+├── blog/
+├── css/
+├── js/
+├── _config.yml
+├── CNAME
+└── index.html
+```
+
+
+### Frontend Design
+
+The website uses a dark color palette, responsive layouts, and an animated network visualization that reflects my professional interests in networking and cybersecurity.
+
+CSS handles styling and responsive behavior, while JavaScript provides interactive functionality. Keeping these responsibilities separate improves readability, maintainability, and troubleshooting.
+
+The design also accommodates different screen sizes and respects reduced-motion preferences for users who prefer fewer animations.
+
+## Version Control
+
+I use Git for version control and GitHub as the centralized repository for the website. Every significant change is committed with a descriptive message, creating a documented history of the website's development.
+
+Rather than committing large batches of unrelated changes, I make incremental commits as individual features are developed and verified. This makes troubleshooting easier and allows me to identify or reverse changes if necessary.
+
+### Development Workflow
+
+My standard workflow consists of reviewing changes, staging modified files, creating a commit, and pushing the changes to GitHub.
+
+```powershell
+# Review modified and untracked files.
+git status
+
+# Review unstaged changes.
+git diff
+
+# Stage the modified files.
+git add .
+
+# Review staged changes.
+git diff --staged
+
+# Commit changes with a descriptive message.
+git commit -m "Update technical journal content"
+
+# Push changes to the remote repository.
+git push origin main
+```
+
+Pushing changes to the main branch triggers the automated GitHub Pages deployment process.
+
+![Git development workflow](/assets/images/journal/secure-professional-website/git-development-workflow.png)
+
+### Change Management and Recovery
+
+Git provides several benefits beyond source code management:
+
+- **Traceability:** Maintains a chronological record of modifications.
+- **Accountability:** Associates changes with their authors and commit messages.
+- **Recoverability:** Allows unwanted changes to be reversed.
+- **Consistency:** Maintains a centralized source of truth for the website.
+- **Automation:** Integrates version control with the deployment process.
+
+For example, I can review the commit history using:
+
+```powershell
+git log --oneline
+```
+
+If a deployed change introduces an issue, I can reverse the corresponding commit without rewriting the repository's history:
+
+```powershell
+git revert <commit-hash>
+git push origin main
+```
+
+This approach applies fundamental infrastructure change management principles to a relatively small project, establishing practices that can scale to more complex environments.
