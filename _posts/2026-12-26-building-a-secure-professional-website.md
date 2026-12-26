@@ -184,7 +184,7 @@ I configured GitHub Pages with the following settings:
 | HTTPS enforcement | Enabled |
 
 
-![GitHub Pages deployment configuration](/assets/images/journal/secure-professional-website/github-pages-settings.webp)
+![GitHub Pages deployment configuration](/assets/images/journal/secure-professional-website/github-pages-settings.png)
 
 *GitHub Pages configuration showing branch-based deployment, successful DNS verification, and HTTPS enforcement.*
 
@@ -199,7 +199,7 @@ I monitor the deployment through GitHub Actions and verify the changes on the pr
 This establishes a basic continuous deployment pipeline without requiring a dedicated build server or custom deployment scripts.
 
 
-![GitHub Actions deployment history](/assets/images/journal/secure-professional-website/github-pages-actions.webp)
+![GitHub Actions deployment history](/assets/images/journal/secure-professional-website/github-pages-actions.png)
 
 *GitHub Actions workflow history showing successful automated builds and deployments from the main branch.*
 
