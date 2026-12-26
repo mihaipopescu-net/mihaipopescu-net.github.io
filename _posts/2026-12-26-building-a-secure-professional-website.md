@@ -165,3 +165,57 @@ git push origin main
 ```
 
 This approach applies fundamental infrastructure change management principles to a relatively small project, establishing practices that can scale to more complex environments.
+
+## Deployment: GitHub Pages
+
+I chose GitHub Pages as my hosting platform because it integrates directly with GitHub, provides free static website hosting, supports custom domains, and eliminates the need to maintain a dedicated web server.
+
+### Deployment Configuration
+
+I configured GitHub Pages with the following settings:
+
+| Setting | Configuration |
+|---|---|
+| Deployment source | Deploy from a branch |
+| Branch | main |
+| Source directory | / (root) |
+| Static site generator | Jekyll |
+| Custom domain | mihaipopescu.net |
+| HTTPS enforcement | Enabled |
+
+
+![GitHub Pages deployment configuration](/assets/images/journal/secure-professional-website/github-pages-settings.webp)
+
+*GitHub Pages configuration showing branch-based deployment, successful DNS verification, and HTTPS enforcement.*
+
+### Automated Deployment
+
+Whenever I push changes to the main branch, GitHub automatically initiates a build and deployment workflow.
+
+During the build process, Jekyll processes Markdown files, Liquid templates, and configuration settings to generate static HTML pages. GitHub Pages then publishes the resulting website.
+
+I monitor the deployment through GitHub Actions and verify the changes on the production website once the workflow completes.
+
+This establishes a basic continuous deployment pipeline without requiring a dedicated build server or custom deployment scripts.
+
+
+![GitHub Actions deployment history](/assets/images/journal/secure-professional-website/github-pages-actions.webp)
+
+*GitHub Actions workflow history showing successful automated builds and deployments from the main branch.*
+
+At the time of documentation, the repository had recorded 19 deployment workflow runs, with recent successful deployments completing in approximately 40–50 seconds. This demonstrates how quickly incremental changes can be published without manual server administration.
+
+
+### Architectural Trade-offs
+
+Although GitHub Pages simplifies hosting, it introduces certain limitations.
+
+| Advantages | Limitations |
+|---|---|
+| Free static hosting | No server-side application execution |
+| Automated deployments | Limited hosting configuration |
+| Managed TLS certificates | No native database hosting |
+| Reduced infrastructure maintenance | Platform dependency |
+| Smaller server-side attack surface | Limited control over server-level security settings |
+
+For a professional portfolio and technical journal, these limitations are acceptable. Future applications requiring backend processing, databases, or API integrations can be hosted separately while retaining GitHub Pages as the primary website hosting platform.
