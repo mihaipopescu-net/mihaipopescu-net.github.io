@@ -273,3 +273,58 @@ Resolve-DnsName mihaipopescu.net -Type NS
 
 Verifying DNS resolution independently of the Cloudflare dashboard helps confirm that the configuration is publicly discoverable and functioning as intended.
 
+## Domain Verification and Subdomain Takeover Prevention
+
+Configuring DNS records establishes connectivity between a custom domain and a hosting platform, but it does not necessarily establish ownership of that domain within the hosting platform.
+
+To strengthen the security of my website, I verified ownership of my custom domain through GitHub's domain verification process.
+
+
+### Domain Ownership Verification
+
+GitHub provides a unique verification value that must be published as a TXT record within the domain's authoritative DNS zone.
+
+I added the required TXT record through Cloudflare and completed the verification process through GitHub.
+
+This demonstrates control over the domain's DNS configuration and associates the verified domain with my GitHub account.
+
+![GitHub domain ownership verification](/assets/images/journal/secure-professional-website/github-domain-verification.png)
+
+*Successful domain ownership verification through GitHub.*
+
+I also verified the presence of the TXT record independently using PowerShell.
+
+```powershell
+Resolve-DnsName _github-pages-challenge-mihaipopescu-net.mihaipopescu.net -Type TXT
+```
+
+![DNS TXT record verification](/assets/images/journal/secure-professional-website/dns-txt-verification.png)
+
+*PowerShell verification of the GitHub domain ownership TXT record.*
+
+
+### Subdomain Takeover Prevention
+
+A subdomain takeover can occur when a DNS record points to an external service that is no longer configured or claimed by its legitimate owner.
+
+If the external service allows another user to claim the abandoned resource, an attacker may be able to serve unauthorized content through the affected domain or subdomain.
+
+GitHub's domain verification process helps mitigate this risk by restricting which accounts can associate GitHub Pages websites with the verified domain and its immediate subdomains.
+
+![Subdomain takeover prevention](/assets/images/journal/secure-professional-website/subdomain-takeover-prevention.png)
+
+*Comparison of a potential subdomain takeover scenario and the protection provided by GitHub's domain ownership verification.*
+
+
+### Security Best Practices
+
+To reduce the risk of domain and subdomain takeover, I follow several fundamental security practices:
+
+- Verify domain ownership with the hosting provider.
+- Avoid unnecessary wildcard DNS records.
+- Remove DNS records associated with decommissioned services.
+- Maintain the domain verification TXT record.
+- Periodically review DNS configurations for stale or unauthorized records.
+- Protect administrative accounts with strong authentication.
+
+Domain verification complements these practices but does not replace proper DNS lifecycle management.
