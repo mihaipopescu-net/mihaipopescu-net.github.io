@@ -328,3 +328,61 @@ To reduce the risk of domain and subdomain takeover, I follow several fundamenta
 - Protect administrative accounts with strong authentication.
 
 Domain verification complements these practices but does not replace proper DNS lifecycle management.
+
+
+## HTTPS Implementation and TLS Certificates
+
+To secure communications between visitors and my website, I enabled HTTPS through GitHub Pages. HTTPS uses Transport Layer Security (TLS) to encrypt data in transit, authenticate the web server, and protect transmitted data against unauthorized modification.
+
+### TLS Certificate Provisioning
+
+GitHub Pages automatically provisions and manages TLS certificates through Let's Encrypt, a publicly trusted certificate authority.
+
+This eliminates the need to manually generate, install, and renew certificates while reducing the administrative overhead associated with certificate lifecycle management.
+
+Because Cloudflare operates in DNS-only mode, TLS termination occurs directly at GitHub Pages rather than at Cloudflare's reverse proxy.
+
+### HTTPS Enforcement
+
+After GitHub successfully provisioned the certificate, I enabled the Enforce HTTPS option within the GitHub Pages settings.
+
+This redirects HTTP requests to HTTPS, ensuring that website content is delivered over an encrypted connection.
+
+To independently verify HTTPS enforcement, I used PowerShell to inspect the HTTP response headers for both HTTP and HTTPS requests.
+
+```powershell
+curl.exe -I http://mihaipopescu.net
+curl.exe -I https://mihaipopescu.net
+```
+
+![HTTPS enforcement verification](/assets/images/journal/secure-professional-website/https-enforcement-verification.png)
+
+*Verification of HTTP-to-HTTPS redirection and successful HTTPS connectivity using curl.*
+
+
+### TLS Handshake
+
+Before exchanging website content, the browser and web server establish a secure connection through a TLS handshake.
+
+The process involves:
+
+1. Negotiating supported TLS parameters.
+2. Presenting the server's digital certificate.
+3. Validating the certificate's authenticity, hostname, and expiration date.
+4. Establishing shared encryption keys.
+5. Exchanging encrypted application data.
+
+This process provides confidentiality, integrity, and server authentication without requiring visitors to manually configure encryption.
+
+![TLS 1.3 handshake sequence](/assets/images/journal/secure-professional-website/tls-handshake-diagram.png)
+
+*Simplified TLS 1.3 handshake illustrating certificate validation, key establishment, and encrypted HTTPS communication.*
+
+
+### Security Considerations
+
+Although HTTPS protects data in transit, it does not protect against every type of cyberattack.
+
+HTTPS must be complemented by secure account management, proper DNS configuration, dependency management, and secure application development practices.
+
+For my current static website architecture, managed TLS certificates provide an effective balance between security, reliability, and administrative simplicity.
